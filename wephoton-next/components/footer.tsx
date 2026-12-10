@@ -70,8 +70,8 @@ function PinterestIcon({ className }: { className?: string }) {
 
 /* Update handles when official pages exist */
 const socials = [
-  { href: "https://instagram.com/wephoton", label: "Instagram", Icon: InstagramIcon },
-  { href: "https://facebook.com/wephoton", label: "Facebook", Icon: FacebookIcon },
+  { href: "https://www.instagram.com/wephoton.in/", label: "Instagram", Icon: InstagramIcon },
+  { href: "https://www.facebook.com/profile.php?id=61571233043872", label: "Facebook", Icon: FacebookIcon },
   { href: "https://x.com/wephoton", label: "X", Icon: XIcon },
   { href: "https://linkedin.com/company/wephoton", label: "LinkedIn", Icon: LinkedinIcon },
   { href: "https://pinterest.com/wephoton", label: "Pinterest", Icon: PinterestIcon },
@@ -108,9 +108,18 @@ export default function Footer() {
                   +91 89391 29202
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <MapPin className="size-4 text-amber" aria-hidden />
-                India
+              <li>
+                <a
+                  href="https://maps.app.goo.gl/eurZ7AR15z9YFqEX7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2.5 transition-colors hover:text-amber"
+                >
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-amber" aria-hidden />
+                  <span>
+                    No 26, Pillayar Koil Street, Govinthapuram, Maraimalai Nagar - 603204
+                  </span>
+                </a>
               </li>
             </ul>
           </div>

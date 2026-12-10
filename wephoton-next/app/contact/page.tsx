@@ -3,7 +3,7 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import Faq from "@/components/faq";
 import ContactForm from "@/components/contact-form";
-import { Mail, Phone, Clock } from "lucide-react";
+import { Mail, Phone, Clock, MapPin } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -23,6 +23,12 @@ const channels = [
     label: "Phone",
     value: "+91 89391 29202",
     href: "tel:+918939129202",
+  },
+  {
+    icon: MapPin,
+    label: "Office",
+    value: "No 26, Pillayar Koil Street, Govinthapuram, Maraimalai Nagar - 603204",
+    href: "https://maps.app.goo.gl/eurZ7AR15z9YFqEX7",
   },
   {
     icon: Clock,
@@ -55,10 +61,14 @@ export default function ContactPage() {
                 key={label}
                 className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-3.5 md:backdrop-blur-md"
               >
-                <Icon className="size-4 text-amber" aria-hidden />
-                <span className="text-xs uppercase tracking-widest text-platinum/60">{label}</span>
+                <Icon className="size-4 shrink-0 text-amber" aria-hidden />
+                <span className="shrink-0 text-xs uppercase tracking-widest text-platinum/60">{label}</span>
                 {href ? (
-                  <a href={href} className="text-sm font-semibold text-white transition-colors hover:text-amber">
+                  <a
+                    href={href}
+                    {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="text-sm font-semibold text-white transition-colors hover:text-amber"
+                  >
                     {value}
                   </a>
                 ) : (
