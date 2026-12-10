@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -15,7 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://wephoton.in"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Wephoton · Software & Mobile App Development",
     template: "%s | Wephoton",
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     title: "Wephoton · Software & Mobile App Development",
     description:
       "Enterprise software, mobile applications, and the Dawingo Multiverse.",
-    url: "https://wephoton.in",
+    url: SITE_URL,
     siteName: "Wephoton",
     type: "website",
   },
