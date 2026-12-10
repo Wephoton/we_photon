@@ -1,14 +1,12 @@
-/* Partner logos · drop square (1:1) images into public/partners/ using the filenames below,
-   replacing the placeholder SVGs. If a logo is a PNG/JPG/WebP, change its extension here. */
 const partners = [
-  { logo: "/partners/northgate-group.png", name: "Northgate Group" },
-  { logo: "/partners/urban-basket.png", name: "Urban Basket" },
-  { logo: "/partners/cascade-stays.png", name: "Cascade Stays" },
-  { logo: "/partners/medibridge.png", name: "MediBridge" },
-  { logo: "/partners/kore-industries.png", name: "Kore Industries" },
-  { logo: "/partners/scholars-point.png", name: "Scholars Point" },
-  { logo: "/partners/swifthaul-logistics.png", name: "SwiftHaul Logistics" },
-  { logo: "/partners/vertex-capital.png", name: "Vertex Capital" },
+  { slug: "northgate-group", name: "Northgate Group" },
+  { slug: "urban-basket", name: "Urban Basket" },
+  { slug: "cascade-stays", name: "Cascade Stays" },
+  { slug: "medibridge", name: "MediBridge" },
+  { slug: "kore-industries", name: "Kore Industries" },
+  { slug: "scholars-point", name: "Scholars Point" },
+  { slug: "swifthaul-logistics", name: "SwiftHaul Logistics" },
+  { slug: "vertex-capital", name: "Vertex Capital" },
 ];
 
 export default function Partners() {
@@ -28,21 +26,25 @@ export default function Partners() {
         <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-abyss to-transparent" />
 
         <ul className="flex w-max animate-marquee gap-6 group-hover:[animation-play-state:paused]">
-          {track.map(({ logo, name }, i) => (
+          {track.map(({ slug, name }, i) => (
             <li
               key={`${name}-${i}`}
               aria-hidden={i >= partners.length}
               className="flex shrink-0 overflow-hidden rounded-2xl border border-[#bab9b6]/40 bg-[#bab9b6]/70 md:backdrop-blur-md"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={logo}
-                alt={i < partners.length ? `${name} logo` : ""}
-                width={144}
-                height={144}
-                loading="lazy"
-                className="aspect-square w-36 object-cover"
-              />
+              <picture>
+                <source srcSet={`/partners/${slug}.webp`} type="image/webp" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/partners/${slug}.png`}
+                  alt={i < partners.length ? `${name} logo` : ""}
+                  width={144}
+                  height={144}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-square w-36 object-cover"
+                />
+              </picture>
             </li>
           ))}
         </ul>
