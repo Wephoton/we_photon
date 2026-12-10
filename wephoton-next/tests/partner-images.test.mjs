@@ -55,6 +55,10 @@ test("all partner logos exist as 288x288 WebP and compressed PNG within byte bud
     const webpDims = parseWebpDimensions(webpBuf);
     assert.deepEqual(webpDims, { width: 288, height: 288 }, `${slug}.webp dimensions must be 288x288`);
     assert.ok(webpBuf.byteLength <= 25 * 1024, `${slug}.webp exceeds 25 KB (${webpBuf.byteLength} B)`);
+    assert.ok(
+      webpBuf.byteLength <= pngBuf.byteLength,
+      `${slug}.webp (${webpBuf.byteLength} B) must not exceed ${slug}.png (${pngBuf.byteLength} B)`
+    );
     totalWebpBytes += webpBuf.byteLength;
   }
 
