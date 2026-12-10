@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Rocket } from "lucide-react";
 
 export default function DawingoTeaser() {
@@ -41,13 +40,19 @@ export default function DawingoTeaser() {
                 aria-hidden
                 className="pointer-events-none absolute inset-0 rounded-3xl bg-[radial-gradient(closest-side,rgba(237,167,53,0.14),transparent)]"
               />
-              <Image
-                src="/brand/dawingo-resto-v2.png"
-                alt="Dawingo Resto · live now"
-                width={380}
-                height={115}
-                className="relative h-auto w-full max-w-sm"
-              />
+              <picture className="relative block w-full max-w-sm">
+                <source srcSet="/brand/dawingo-resto-v2.webp" type="image/webp" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/brand/dawingo-resto-v2.png"
+                  alt="Dawingo Resto · live now"
+                  width={380}
+                  height={115}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto w-full"
+                />
+              </picture>
               <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-1 font-display text-[11px] font-bold uppercase tracking-widest text-emerald-300 animate-pulse-live">
                 <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden />
                 Live

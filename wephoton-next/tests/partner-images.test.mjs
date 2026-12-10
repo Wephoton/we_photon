@@ -65,12 +65,41 @@ test("all partner logos exist as 288x288 WebP and compressed PNG within byte bud
   assert.ok(totalWebpBytes <= 150 * 1024, `Total partner WebP bytes ${totalWebpBytes} exceeds 150 KB`);
 });
 
-test("components/partners.tsx renders <picture> with WebP source, PNG fallback, and async decoding", async () => {
+test("components/partners.tsx renders <picture> with WebP source, PNG fallback, async decoding, and eager marquee loading", async () => {
   const source = await fs.readFile(path.join(rootDir, "components/partners.tsx"), "utf8");
   assert.match(source, /<picture>/);
   assert.match(source, /type="image\/webp"/);
   assert.match(source, /decoding="async"/);
-  assert.match(source, /loading="lazy"/);
+  assert.doesNotMatch(source, /loading="lazy"/);
   assert.match(source, /width=\{144\}/);
   assert.match(source, /height=\{144\}/);
+});
+
+test("brand UI logos are resized and served as WebP + compressed PNG via <picture>", async () => {
+  const brandDir = path.join(rootDir, "public/brand");
+  const expectedBrand = [
+    { slug: "wephoton-logo", width: 380, height: 101, maxWebp: 30 * 1024, maxPng: 40 * 1024 },
+    { slug: "dawingo-resto-v2", width: 760, height: 232, maxWebp: 45 * 1024, maxPng: 55 * 1024 },
+    { slug: "dawingo-radiowaves", width: 560, height: 178, maxWebp: 40 * 1024, maxPng: 50 * 1024 },
+  ];
+
+  for (const { slug, width, height, maxWebp, maxPng } of expectedBrand) {
+    const pngBuf = await fs.readFile(path.join(brandDir, `${slug}.png`));
+    assert.deepEqual(parsePngDimensions(pngBuf), { width, height }, `${slug}.png dimensions must be ${width}x${height}`);
+    assert.ok(pngBuf.byteLength <= maxPng, `${slug}.png exceeds ${maxPng} B (${pngBuf.byteLength} B)`);
+
+    const webpBuf = await fs.readFile(path.join(brandDir, `${slug}.webp`));
+    assert.deepEqual(parseWebpDimensions(webpBuf), { width, height }, `${slug}.webp dimensions must be ${width}x${height}`);
+    assert.ok(webpBuf.byteLength <= maxWebp, `${slug}.webp exceeds ${maxWebp} B (${webpBuf.byteLength} B)`);
+    assert.ok(
+      webpBuf.byteLength <= pngBuf.byteLength,
+      `${slug}.webp (${webpBuf.byteLength} B) must not exceed ${slug}.png (${pngBuf.byteLength} B)`
+    );
+  }
+
+  for (const comp of ["components/navbar.tsx", "components/footer.tsx", "components/dawingo-teaser.tsx", "components/dawingo.tsx"]) {
+    const source = await fs.readFile(path.join(rootDir, comp), "utf8");
+    assert.match(source, /<picture[\s>]/, `${comp} should render brand logos via <picture>`);
+    assert.match(source, /type="image\/webp"/, `${comp} should include WebP <source>`);
+  }
 });

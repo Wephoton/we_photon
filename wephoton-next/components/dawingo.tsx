@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Layers3 } from "lucide-react";
 import { dawingoProducts } from "@/lib/dawingo";
 
@@ -40,13 +39,18 @@ export default function DawingoGrid() {
             <LiveTag />
           </div>
 
-          <Image
-            src="/brand/dawingo-resto-v2.png"
-            alt="Dawingo Resto"
-            width={280}
-            height={85}
-            className="mt-8 h-14 w-auto self-start"
-          />
+          <picture className="mt-8 self-start">
+            <source srcSet="/brand/dawingo-resto-v2.webp" type="image/webp" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/dawingo-resto-v2.png"
+              alt="Dawingo Resto"
+              width={280}
+              height={85}
+              decoding="async"
+              className="h-14 w-auto"
+            />
+          </picture>
 
           <p className="mt-6 leading-relaxed text-platinum">
             {resto.tagline}. Orders, kitchen displays, billing, inventory, and
@@ -80,13 +84,18 @@ export default function DawingoGrid() {
             <LiveTag />
           </div>
 
-          <Image
-            src="/brand/dawingo-radiowaves.png"
-            alt="Dawingo Radiowaves"
-            width={280}
-            height={89}
-            className="mt-8 h-14 w-auto self-start"
-          />
+          <picture className="mt-8 self-start">
+            <source srcSet="/brand/dawingo-radiowaves.webp" type="image/webp" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/dawingo-radiowaves.png"
+              alt="Dawingo Radiowaves"
+              width={280}
+              height={89}
+              decoding="async"
+              className="h-14 w-auto"
+            />
+          </picture>
 
           <p className="mt-6 leading-relaxed text-platinum">
             {radiowaves.tagline}. Thousands of live stations and podcasts from

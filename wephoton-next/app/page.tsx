@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/navbar";
 import Hero from "@/components/hero";
 import Partners from "@/components/partners";
@@ -9,6 +10,10 @@ import Pricing from "@/components/pricing";
 import Footer from "@/components/footer";
 import JsonLd from "@/components/json-ld";
 import { buildServicesCatalogJsonLd } from "@/lib/structured-data";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

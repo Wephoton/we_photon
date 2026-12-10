@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Dawingo Multiverse · Our Universe",
   description:
     "The Dawingo Multiverse: Wephoton's own SaaS product family · Dawingo Resto and Dawingo Radiowaves are live now, with more products coming soon.",
+  alternates: { canonical: "/dawingo" },
 };
 
 export default function DawingoPage() {

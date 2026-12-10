@@ -40,7 +40,6 @@ export default function Partners() {
                   alt={i < partners.length ? `${name} logo` : ""}
                   width={144}
                   height={144}
-                  loading="lazy"
                   decoding="async"
                   className="aspect-square w-36 object-cover"
                 />

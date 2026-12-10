@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Payments, Cancellations & Refunds",
   description:
     "Wephoton's payment terms, project cancellation rules, and refund policy for software development and Dawingo SaaS subscriptions.",
+  alternates: { canonical: "/policies/payments-refunds" },
 };
 
 export default function PaymentsRefundsPolicy() {

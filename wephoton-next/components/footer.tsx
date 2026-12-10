@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Mail, Phone, MapPin } from "lucide-react";
 
 const companyLinks = [
@@ -84,13 +83,19 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <Image
-              src="/brand/wephoton-logo.png"
-              alt="Wephoton · Bridge to People"
-              width={190}
-              height={51}
-              className="h-10 w-auto"
-            />
+            <picture>
+              <source srcSet="/brand/wephoton-logo.webp" type="image/webp" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/wephoton-logo.png"
+                alt="Wephoton · Bridge to People"
+                width={190}
+                height={51}
+                loading="lazy"
+                decoding="async"
+                className="h-10 w-auto"
+              />
+            </picture>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-platinum">
               Custom software, enterprise mobile applications, and the Dawingo
               Multiverse · engineered in India, built for the world.

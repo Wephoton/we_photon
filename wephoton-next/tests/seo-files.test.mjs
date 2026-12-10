@@ -52,6 +52,8 @@ test("sitemap.ts and robots.ts declare force-static, use SITE_URL, and return va
     assert.match(source, /export\s+const\s+dynamic\s*=\s*["']force-static["']/);
     assert.match(source, /import\s+\{\s*SITE_URL\s*\}\s+from\s+["']@\/lib\/site["']/);
   }
+  const sitemapSource = await fs.readFile(path.join(appDir, "sitemap.ts"), "utf8");
+  assert.doesNotMatch(sitemapSource, /new Date\(\)/, "sitemap.ts must use deterministic per-route lastModified dates");
 
   const sitemapMod = await loadTsModuleWithSite("app/sitemap.ts");
   assert.equal(sitemapMod.dynamic, "force-static");
@@ -124,4 +126,23 @@ test("out/robots.txt conforms to RFC 9309 and avoids reconnaissance leakage", as
   assert.doesNotMatch(robots, /^Disallow:/im);
   assert.doesNotMatch(robots, /^Host:/im);
   assert.doesNotMatch(robots, /^Crawl-delay:/im);
+});
+
+test("built HTML pages include self-referencing canonical links", async () => {
+  const routeFiles = [
+    ["index.html", "https://wephoton.in"],
+    ["dawingo.html", "https://wephoton.in/dawingo"],
+    ["contact.html", "https://wephoton.in/contact"],
+    ["policies/privacy.html", "https://wephoton.in/policies/privacy"],
+    ["policies/terms.html", "https://wephoton.in/policies/terms"],
+    ["policies/payments-refunds.html", "https://wephoton.in/policies/payments-refunds"],
+  ];
+  for (const [file, canonical] of routeFiles) {
+    const html = await fs.readFile(path.join(outDir, file), "utf8");
+    assert.match(
+      html,
+      new RegExp(`<link\\s+rel="canonical"\\s+href="${canonical.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"\\s*/>`),
+      `${file} missing canonical link for ${canonical}`
+    );
+  }
 });

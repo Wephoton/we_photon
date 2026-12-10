@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "How Wephoton collects, uses, and protects your personal information across our website, services, and the Dawingo Multiverse.",
+  alternates: { canonical: "/policies/privacy" },
 };
 
 export default function PrivacyPolicy() {
