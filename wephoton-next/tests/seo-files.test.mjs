@@ -3,10 +3,27 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const appDir = path.join(rootDir, "app");
 const outDir = path.join(rootDir, "out");
+
+async function loadTsModuleWithSite(relPath) {
+  const siteSource = await fs.readFile(path.join(rootDir, "lib/site.ts"), "utf8");
+  const { outputText: siteJs } = ts.transpileModule(siteSource, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  });
+  const siteDataUrl = `data:text/javascript;base64,${Buffer.from(siteJs).toString("base64")}`;
+
+  const rawSource = await fs.readFile(path.join(rootDir, relPath), "utf8");
+  const rewrittenSource = rawSource.replace(/["']@\/lib\/site["']/g, JSON.stringify(siteDataUrl));
+  const { outputText } = ts.transpileModule(rewrittenSource, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  });
+  const dataUrl = `data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`;
+  return import(dataUrl);
+}
 
 async function discoverAppRoutes(dir, prefix = "") {
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -21,12 +38,36 @@ async function discoverAppRoutes(dir, prefix = "") {
   return routes.sort();
 }
 
-test("sitemap.ts and robots.ts declare force-static and use SITE_URL", async () => {
+test("package.json builds static export before running tests", async () => {
+  const pkg = JSON.parse(await fs.readFile(path.join(rootDir, "package.json"), "utf8"));
+  const runsBuildBeforeTest =
+    pkg.scripts?.pretest === "npm run build" ||
+    Boolean(pkg.scripts?.test?.includes("next build") || pkg.scripts?.test?.includes("npm run build"));
+  assert.ok(runsBuildBeforeTest, "npm test must ensure a fresh build so clean checkouts and source edits are tested");
+});
+
+test("sitemap.ts and robots.ts declare force-static, use SITE_URL, and return valid metadata objects", async () => {
   for (const file of ["sitemap.ts", "robots.ts"]) {
     const source = await fs.readFile(path.join(appDir, file), "utf8");
     assert.match(source, /export\s+const\s+dynamic\s*=\s*["']force-static["']/);
     assert.match(source, /import\s+\{\s*SITE_URL\s*\}\s+from\s+["']@\/lib\/site["']/);
   }
+
+  const sitemapMod = await loadTsModuleWithSite("app/sitemap.ts");
+  assert.equal(sitemapMod.dynamic, "force-static");
+  const entries = sitemapMod.default();
+  const expectedRoutes = await discoverAppRoutes(appDir);
+  assert.deepEqual(
+    entries.map((entry) => entry.url).sort(),
+    expectedRoutes.map((route) => `https://wephoton.in${route}`).sort()
+  );
+
+  const robotsMod = await loadTsModuleWithSite("app/robots.ts");
+  assert.equal(robotsMod.dynamic, "force-static");
+  assert.deepEqual(robotsMod.default(), {
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: "https://wephoton.in/sitemap.xml",
+  });
 });
 
 test("out/sitemap.xml conforms to Sitemaps 0.9 and matches all app routes", async () => {
