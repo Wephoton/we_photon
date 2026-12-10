@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
+import JsonLd from "@/components/json-ld";
+import { buildGlobalGraphJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -51,7 +53,10 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-abyss">{children}</body>
+      <body className="min-h-full flex flex-col bg-abyss">
+        <JsonLd data={buildGlobalGraphJsonLd()} />
+        {children}
+      </body>
     </html>
   );
 }

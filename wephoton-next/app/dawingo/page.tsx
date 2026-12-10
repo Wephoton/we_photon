@@ -3,6 +3,8 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import DawingoGrid from "@/components/dawingo";
 import { Rocket } from "lucide-react";
+import JsonLd from "@/components/json-ld";
+import { buildDawingoCollectionJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Dawingo Multiverse · Our Universe",
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
 export default function DawingoPage() {
   return (
     <>
+      <JsonLd data={buildDawingoCollectionJsonLd()} />
       <Navbar />
       <main className="flex-1 pt-32 pb-24">
         {/* Ambient glow */}
