@@ -60,3 +60,8 @@ test("vercel.json caches hashed _next/static immutably and unhashed images reval
     assert.doesNotMatch(cc, /immutable/);
   }
 });
+
+test("next.config.ts disables X-Powered-By header", async () => {
+  const nextConfigSource = await fs.readFile(path.join(rootDir, "next.config.ts"), "utf8");
+  assert.match(nextConfigSource, /poweredByHeader:\s*false/);
+});

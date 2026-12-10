@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Contact Us",
   description:
     "Get in touch with Wephoton for app, software, and website development · or browse answers to frequently asked questions.",
+  alternates: { canonical: "/contact" },
 };
 
 const channels = [

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
     "The terms governing use of wephoton.in, Wephoton development services, and Dawingo SaaS products.",
+  alternates: { canonical: "/policies/terms" },
 };
 
 export default function TermsAndConditions() {

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
 const links = [
@@ -38,14 +37,19 @@ export default function Navbar() {
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
         <Link href="/" className="flex items-center gap-2" aria-label="Wephoton home">
-          <Image
-            src="/brand/wephoton-logo.png"
-            alt="Wephoton · Bridge to People"
-            width={168}
-            height={45}
-            preload
-            className="h-9 w-auto"
-          />
+          <picture>
+            <source srcSet="/brand/wephoton-logo.webp" type="image/webp" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/wephoton-logo.png"
+              alt="Wephoton · Bridge to People"
+              width={168}
+              height={45}
+              fetchPriority="high"
+              decoding="async"
+              className="h-9 w-auto"
+            />
+          </picture>
         </Link>
 
         <ul className="hidden items-center gap-8 md:flex">
